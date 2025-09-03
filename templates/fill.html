@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fill Movies</title>
+    <link rel="stylesheet" href="{% static 'fill.css' %}">
+</head>
+<body>
+    <div class="form-container">
+        <h1>Fill Movies Information</h1>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save Movie</button>
+        </form>
+        <a href="{% url 'data' %}" class="back-link">⬅ Back to Movies List</a>
+    </div>
+</body>
+</html>
